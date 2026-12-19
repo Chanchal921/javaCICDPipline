@@ -1,0 +1,26 @@
+
+name: Java Calculator CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compile Java files
+        run: javac -d out src/Calculator.java test/test_Calculator.java
+
+      - name: Run tests
+        run: java -cp out test_Calculator
